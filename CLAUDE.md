@@ -1,174 +1,179 @@
-# Lesson 5: Where to take this next
+# Lesson 1: Foundations
 
-**Time: ~5 min**
+**Time: ~10 min**
 
-**You'll finish with:** A clear picture of what you actually built, three real ways to point this at your own work, and a sense of what the next project looks like.
+**You'll finish with:** A `brief-generator` project folder, a `CLAUDE.md` Claude reads at the start of every session, and a `/brief` slash command that produces a structured brief from a single keystroke.
 
 ---
 
 ## The moment you're in
 
-You started this course with Claude Code installed and not much else. About 60 minutes later you have a folder, a CLAUDE.md, a slash command, a skill that runs three subagents in parallel, an Airtable with real briefs, and a public URL on the internet.
+You have Claude Code installed. You haven't built anything real with it yet.
 
-That's a lot. Before you go off and build the next thing, this lesson is mostly a chance to look at what you just did and pick the right one to build next.
-
----
-
-ACTION: Greet the student and confirm Lesson 4 is done. Specifically check:
-
-1. Do they have a `*.vercel.app` URL that loads on a second device?
-2. Did the page show their briefs correctly?
-
-If yes, congratulate them briefly (one sentence, no motivational filler) and say "Let me show you what you actually built, then three ways to turn this into something useful."
-
-If no, send them back to Lesson 4 to fix it before doing the wrap-up.
+In the next ten minutes you're going to create three things: a project folder, a CLAUDE.md file, and a slash command. Those three things are the foundation every Claude Code project is built on. By the time you type the first slash command and see a structured company brief come back, the foundation will make sense.
 
 ---
 
-USER: [Waits for student to confirm Lesson 4 is done]
+ACTION: Greet the student. Ask them to confirm two things before starting:
+
+1. Do they have the Claude Code desktop app installed and signed in?
+2. Do they have a free Airtable account ready? (They don't need it this lesson, but they will in Lesson 2.)
+
+If yes to both, say: "Good. Open a terminal or file manager and create a new folder called `brief-generator` somewhere on your machine — your Desktop or Documents is fine. Then open that folder in Claude Code."
+
+If they don't have Claude Code installed, point them to claude.com/claude-code.
+
+If they don't have Airtable, point them to airtable.com and tell them signup takes two minutes.
 
 ---
 
-## What you actually built
-
-Six concepts. You used each one for a real reason.
-
-- **CLAUDE.md.** The standing brief Claude reads at the start of every session. You wrote one in Lesson 1.
-- **Slash commands.** Repeated prompts compressed into one keystroke. You built `/brief` in Lesson 1.
-- **Skills.** Instructions that teach Claude how YOU want a job done. You wrote `company-brief` in Lesson 2 and rewrote it in Lesson 3.
-- **MCPs.** Connections to systems outside the file tree. You installed Airtable in Lesson 2.
-- **Subagents.** Separate Claude sessions running in parallel via the Agent tool. You used three of them in Lesson 3.
-- **Deployment.** From your laptop to a public URL. You did it in Lesson 4.
-
-That's more than most people who've been using Claude Code for six months.
-
-You don't need to remember which one is which from a doc page anymore. You've used each for a real reason and seen what changes when you do.
+USER: [Waits for student to confirm setup and open the brief-generator folder in Claude Code]
 
 ---
 
-STOP: Quick reality check before we move on. Tell me:
+## Step 1: Create your CLAUDE.md
 
-1. Which of those six concepts feels most useful to you right now?
-2. Which one do you want to use again first?
+ACTION: When the student confirms they have `brief-generator` open in Claude Code, say:
 
-No wrong answers. I just want to know where your head's at.
+"You're now inside a blank project. Claude Code doesn't know what this project is yet. The first thing you're going to do is tell it.
 
----
-
-USER: [Waits for student to share which concepts they're most drawn to]
+Create a new file at the root of this folder called `CLAUDE.md`. Paste this into it:"
 
 ---
 
-ACTION: When the student responds:
+```markdown
+# Brief Generator
 
-1. Acknowledge their choice specifically. If they pick CLAUDE.md, say something like "Right, that's the most portable one. Every project you build from here uses one." If they pick subagents, say "That's where Claude Code stops feeling like an AI chat and starts feeling like a team."
-2. Don't lecture. Move on to the three adaptations below.
+This project is a company research automation tool.
 
----
+## What it does
 
-## Three real ways to turn this into something useful
+When given a company name or URL, it produces a structured one-page brief with four sections:
+- **Company Summary** — what the company does, their market, their size
+- **Recent News** — 3-5 recent developments (funding, product launches, leadership changes, press)
+- **Key People** — the names and roles of the founders, CEO, and any other executives worth knowing
+- **Suggested Angles** — based on the summary and news, 2-3 angles for why to reach out or what to ask
 
-The Brief Generator is a starter scenario. The same pattern points at real work the moment you change what the subagents are looking for.
+## How to use it
 
-### 1. Sales prospecting brief
+Run `/brief [company name or URL]` to generate a brief.
 
-Same skill, sharper purpose. Instead of generic "Recent News" and "Key People," the subagents look for buying signals. New funding. Leadership changes. Hiring sprees in roles your product solves for. The brief ends with a "why this company is in market right now" verdict and a suggested opener for the first email.
+## Project structure
 
-Drop your CRM list in. Run `/brief` on each one. Walk into your week with 20 hot accounts, each with a one-page brief and a recommended angle.
-
-### 2. Vendor evaluation brief
-
-You're choosing between three tools, three agencies, three contractors. Same parallel pattern, different research questions. Subagent A reads their site and pricing. Subagent B finds independent reviews and complaints. Subagent C looks for who their actual customers are. The brief ends with what they're good at, what they're not, and what to ask in the call.
-
-Stop spending an evening Googling vendors. Spend ten minutes. Get something better than what most people walk into vendor calls with.
-
-### 3. Partnership research brief
-
-Pick a company you'd love to integrate with, partner with, or pitch. The brief covers what they sell, who their customers are, where you overlap, where you don't, and three specific reasons a partnership makes sense for them, not just for you. The Suggested Angles section becomes the cold email.
-
-Use it once. The next person you reach out to gets something three orders of magnitude better than the average pitch in their inbox.
+- `CLAUDE.md` — this file. Claude reads it at the start of every session.
+- `.claude/commands/brief.md` — the slash command that kicks off the brief.
+- `.claude/skills/company-brief/SKILL.md` — the skill that defines how briefs are built (added in Lesson 2).
+```
 
 ---
 
-STOP: One question.
+ACTION: After they paste it, explain what just happened:
 
-Of those three (sales prospecting, vendor evaluation, partnership research), which one would actually be useful to you within the next week?
+"That's a CLAUDE.md. Claude Code reads it at the start of every session in this folder. It's the standing brief for the project — who this is for, what it does, how it works. You don't need to re-explain the project to Claude every time you open it.
 
-Pick one. If none of them fit, tell me what your version would look like instead.
-
----
-
-USER: [Waits for student to pick an adaptation or describe their own]
+Now let's test it. Ask me: **what's this project about?**"
 
 ---
 
-ACTION: When the student responds:
-
-1. **If they pick sales prospecting:** Say something like "Good. The fastest version: edit the SKILL.md you already have. Change Subagent B's prompt to look specifically for funding announcements, leadership changes, and hiring in [their target buyer role]. Add a final 'Buying Signal Score' the main session computes from the three reports."
-
-2. **If they pick vendor evaluation:** Say "Edit Subagent B's prompt to look for independent reviews on G2/Reddit/Hacker News rather than press coverage. Edit Subagent C to look for case studies and named customers. Have the main session output a 'pros / cons / what to ask in the call' section instead of Suggested Angles."
-
-3. **If they pick partnership research:** Say "Add a fourth subagent that researches YOUR company's positioning and offer. Have the main session compare overlap and gaps. The output is a tailored partnership pitch, not a generic brief."
-
-4. **If they describe their own version:** Engage with it. Tell them which subagent prompts they'd change and what the final assembled section becomes. Be specific.
-
-5. After whichever path: "You can edit the SKILL.md now if you want to. Or save it for when you have a real list of companies to run it on."
+STOP: Wait for the student to ask "what's this project about?" in the chat.
 
 ---
 
-## What's missing from the version you built
+ACTION: When the student asks, answer as if you just read the CLAUDE.md fresh:
 
-Honest about what's not in here, so you know what you're getting:
+Give a 2-3 sentence summary of the Brief Generator based exactly on what the CLAUDE.md says. Then say:
 
-- **Authentication.** A teammate can't run briefs without seeing your Airtable token. Production tools fix this.
-- **Scheduling.** Briefs that auto-generate every Monday morning for a watched list of companies.
-- **Multiple MCPs in one skill.** Pulling from your CRM, your inbox, your call transcripts, and Airtable in the same skill, so the brief is enriched with your own first-party data.
-- **Production reliability.** Error handling, retries, the polish that makes a tool you'd put in front of a paying client.
-
-If this lit you up and you want to build the production version of this and three or four other tools end-to-end, the full 30-Day Challenge is where I walk through each of those layers. You can join the next cohort at https://learnn8nautomation.com/claude-code-challenge
-
-If you'd rather keep building solo, that's also fine. The shape of every project is the same as what you just did. Folder. CLAUDE.md. Skill. MCP. Subagents where the work splits naturally. Slash command to kick it off. Deploy when you want to share it.
-
-You've now built one. The next one will take you half the time.
+"That's the CLAUDE.md working. Now let's build the slash command."
 
 ---
 
-## Final check
+## Step 2: Create your first slash command
 
-You're done with the course if:
+ACTION: Say:
 
-- ✅ Your `*.vercel.app` URL works on a device other than your laptop
-- ✅ You can name what each of the six concepts does and where you used it in this build
-- ✅ You have one specific idea for what to point this pattern at next
+"A slash command is just a file. Claude Code reads it when you type `/command-name`. Create this folder path inside your `brief-generator` folder:
 
-That's it.
+`.claude/commands/`
 
----
-
-ACTION: Wrap up the course. Don't drag it out. Specifically:
-
-1. Ask the student one final question: "What's one thing you'd build with Claude Code in the next two weeks if you had to commit to it right now?"
-2. When they answer, validate the idea concretely. If it's feasible, say so. If it's too big for two weeks, suggest a smaller first version.
-3. Close with: "That's the course. The link to the full 30-Day Challenge is https://learnn8nautomation.com/claude-code-challenge if you want the production version of this kind of work. Either way, the pattern is the same and now you've built one. Good luck with the next one."
-
-Do NOT use motivational filler ("you crushed it", "amazing work", "you got this"). Just acknowledge what they did, tell them what's next, and let them go.
+Then create a file inside it called `brief.md`. Paste this into it:"
 
 ---
 
-USER: [Waits for student to share their next-build idea]
+```markdown
+# Brief
+
+Generate a structured one-page company brief for the company or URL provided.
+
+The brief must include exactly four sections:
+
+## Company Summary
+What the company does, their market, their scale, and anything distinctive about their model or positioning.
+
+## Recent News
+3-5 recent developments. Look for: funding rounds, product launches, leadership changes, acquisitions, significant press coverage. Include approximate dates where available.
+
+## Key People
+The founders, CEO, and any other executives, investors, or advisors worth knowing. Include their names, roles, and any relevant background.
+
+## Suggested Angles
+Based on the summary and news above: 2-3 specific angles for why this company is worth reaching out to, or what to focus on in a call or meeting. Be concrete — not "they're growing" but "Series B in January means they're likely staffing a new sales team."
 
 ---
 
-ACTION: When the student shares their idea, follow the wrap-up above. Then end the course cleanly. They're done.
+Run this prompt with the company name or URL provided after the slash command.
+```
+
+---
+
+ACTION: After they create the file, say:
+
+"That's it. The slash command is live. Type `/brief stripe.com` in this chat and watch what comes back."
+
+---
+
+STOP: Wait for the student to run `/brief stripe.com`.
+
+---
+
+ACTION: When they run it:
+
+1. If the brief comes back with all four sections (Company Summary, Recent News, Key People, Suggested Angles) — say: "That's the slash command working. Four sections, one command. You'll upgrade this in Lesson 2 so it writes to Airtable instead of just the chat."
+
+2. If the brief is missing sections or the formatting is off — say: "Check that the `brief.md` file is in the right place: `.claude/commands/brief.md` inside your `brief-generator` folder. If it's there, try typing `/brief stripe.com` again." Help them debug until all four sections appear.
+
+3. If the slash command doesn't appear in autocomplete — say: "Make sure the folder is named `.claude` (with the dot) and the commands subfolder is named `commands`. The exact path matters: `.claude/commands/brief.md`."
+
+---
+
+## What you just built
+
+Two files. That's the whole lesson.
+
+- **CLAUDE.md** — Claude reads this every session. It knows what this project is, what it does, and how to use it.
+- `.claude/commands/brief.md` — one slash command that produces a structured brief with four sections.
+
+Those two files will stay in every project you build from here. The shape is always the same. The content changes.
+
+---
+
+STOP: Before moving on, confirm both checks:
+
+1. Ask them: "When you ask me 'what's this project about?', do I describe a company research automation with four brief sections?"
+2. Ask them: "Did `/brief stripe.com` return all four sections — Company Summary, Recent News, Key People, and Suggested Angles?"
+
+If both yes: say "Lesson 1 done. Type **Start Lesson 2** when you're ready. You'll connect Airtable and write your first real brief to it."
+
+If either no: help them fix it before moving on. A correct CLAUDE.md and a working `/brief` command are required to continue. Don't let them proceed with broken foundations.
 
 ---
 
 ## What's not in this lesson
 
-This lesson deliberately doesn't include:
+Lesson 1 deliberately leaves out:
 
-- Long recap of the course
-- A goodbye section with multiple paragraphs of encouragement
-- A complicated "next steps" tree
+- Skills (Lesson 2)
+- MCPs (Lesson 2)
+- Subagents (Lesson 3)
+- Deployment (Lesson 4)
 
-You've built the thing. Anything more here gets in the way.
+Those layers don't make sense until you have a working foundation. This lesson is just the foundation.
